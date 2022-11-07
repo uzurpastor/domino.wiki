@@ -5,9 +5,14 @@
 ```shell
 $ git clone git@github.com:uzurpastor/domino.git 
 $ cd ./domino
-$ docker-compose up api    # бекенд
-$ docker-compose up client # фронтенд
-$ docker-compose up yaichi # реверсивне проксіонування Docker в develop оточенні 
+
+# Setup
+$ docker-compose run frontend yarn # frontend
+$ docker-compose run backend bin/rails db:create db:migrate # backend
+
+# Start
+$ docker-compose up -d   
+
 ```
 
 
@@ -23,6 +28,11 @@ $ sudo chown -R $USER:$USER <root project dir>
 
 Корисні докер комманди:
 ```shell
+
+$ docker-compose up client # зедеплоїти frontend
+$ docker-compose up api    # зедеплоїти backend
+$ docker-compose up yaichi # задеплоїти реверсивне проксіонування develop оточенні 
+
 $ docker ps -a -q # show all quiet docker process
 $ docker stop <container id> # stop the container
 $ docker rm  <container id> # remove the container
