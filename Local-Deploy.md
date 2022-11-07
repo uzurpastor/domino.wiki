@@ -16,9 +16,9 @@ $ docker-compose up -d
 ```
 
 ## Ports 
-http://localhost/        -- yaichi - список доступних конейнерів
-http://client.localhost/ -- client - frontend
-http://api.localhost/    -- api    - backend
+- http://localhost/        -- yaichi - список доступних конейнерів
+- http://client.localhost/ -- client - frontend
+- http://api.localhost/    -- api    - backend
  
 ## Problems
 Якщо мається встановлений локально Postgres то порт 5432 буде конфліктувати з конейнером тому потрібно зупинити демон
