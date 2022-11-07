@@ -31,7 +31,7 @@ $ sudo systemctl stop postgresql
 $ sudo chown -R $USER:$USER <root project dir>
 ```
 
-# Useful
+## Useful
 Корисні докер комманди:
 ```shell
 
