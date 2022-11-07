@@ -1,3 +1,4 @@
+## First start
 Мануал для Unix подібних систем. Якщо Windows використовуйте WSL
 
 Попередньо потрібно мати встановлений [Docker](https://docs.docker.com/engine/install/)
@@ -12,10 +13,14 @@ $ docker-compose run backend bin/rails db:create db:migrate # backend
 
 # Start
 $ docker-compose up -d   
-
 ```
 
-
+## Ports 
+http://localhost/        -- yaichi - список доступних конейнерів
+http://client.localhost/ -- client - frontend
+http://api.localhost/    -- api    - backend
+ 
+## Problems
 Якщо мається встановлений локально Postgres то порт 5432 буде конфліктувати з конейнером тому потрібно зупинити демон
 ```shell
 $ sudo systemctl stop postgresql
@@ -26,6 +31,7 @@ $ sudo systemctl stop postgresql
 $ sudo chown -R $USER:$USER <root project dir>
 ```
 
+# Useful
 Корисні докер комманди:
 ```shell
 
