@@ -32,7 +32,7 @@
 
 ## Class BotPlayer  < Player
 
-### Class Storage
+# Class Storage
 
 Поля:
 - dominoes
@@ -55,14 +55,14 @@
 - def legal_head?(domino) – проверка на возможность добавления домино в начало цепи.
 - def legal_tail?(domino) – проверка на возможность добавления домино в конец цепи.
 
-### Class Hand
+# Class Hand
 
 Поля:  
 - player_id
 - domino
 
 
-### Class Domino
+# Class Domino
 
 Поля: 
 - head
