@@ -23,56 +23,27 @@
 
 **Class Player (абстрактный класс)**
 
-Абстрактный класс для общей модели игрока. Имеет один метод act(), с помощью которого игрок принимает решение.
-
-Поля: player_id, hand (ход), score (счёт)
+Поля: player_id, last_hand
 
 Методы:
-
-1)	def act(table, hand) 
-2)	attr_accessor :player_id
-3)	attr_accessor :hand
-4)	attr_accessor :score
+- def act(hand)
 
 **Class UserPlayer < Player**
 
-Класс реального игрока.
-
-Поля: user_id
-
-Методы:
-
-1)	attr_reader :user_id
-2)	def initialize(name)
-
 **Class BotPlayer < Player**
-
-Класс бота.
-
-Поля: bot_id
-
-Методы:
-
-1)	attr_reader :bot_id
-2)	def initialize(name)
 
 **Class Domino**
 
 Поля: head, tail
 
 Методы:
-
-1)	attr_reader :head
-2)	attr_reader :tail
-3)	def initialize(tail, head)
 4)	def double? – метод проверяет кость на дубль.
 
 **Class Storage**
 
-Поля: массив домино (Dominos[])
+Поля: dominoes
 
 Методы:
-
 1)	def initialize() – создаёт массив костей.
 2)	def hasdomino?()  - проверяет, не пустой ли массив.
 3)	def count() – количество костей (размер массива).
@@ -87,7 +58,7 @@
 Методы:
 
 1)	def initialize 
-2)	def sample – выбор рандомных костяшек из массива в рандомном порядке.
+2)	def sample – выбор рандомной костяши из массива
 
 **Class Table**
 
@@ -97,8 +68,6 @@
 
 1) def topdomino – выбор верхней костяшки из массива (в массиве последний элемент).
 2) def bottomdomino – выбор последней костяшки из массива (в массиве первый элемент).
-3) def topnumber – выбор наибольшего верхнего значения костяшки (верхняя часть последней костяшки в массиве).
-4) def bottomnumber – выбор наименьшего значения костяшки (нижняя часть первой костяшки в массиве)
 5) def addtail(domino) – добавление в конец «цепочки» из костяшек.
 6) def addhead(domino) – добавление в начало «цепочки» из костяшек.
 7) def legalhead?(domino) – проверка на возможность добавления домино в начало цепи.
@@ -107,12 +76,6 @@
 **Class Hand**
 
 Отвечает за логику хода.
-
-Поля: player_id 
-
-Методы:
-
-1)	def getdoubles – выбирает дубль из массива с домино.
-2)	def lowest_double – выбирает наименьший дубль.
-3)	def get_dominos(number) – выбирает кость из имеющихся в массиве.
-
+Поля:  
+- player_id
+- domino
