@@ -1,4 +1,4 @@
-### Class Game
+# Class Game
 
 Поля: 
 - scores
@@ -17,9 +17,7 @@
 - def compute_scores – выводит на экран партию (стол и ходы), счёт каждого игрока и победителя.
 - def set_winner
 
-***
-
-### Class Player
+# Class Player
 
 Поля: 
 - player_id
@@ -30,11 +28,9 @@
 - compute_score
 - winner?
 
-**Class UserPlayer < Player**
+## Class UserPlayer < Player
 
-**Class BotPlayer < Player**
-
-*** 
+## Class BotPlayer  < Player
 
 ### Class Storage
 
@@ -45,21 +41,19 @@
 - def has_domino? -  проверяет, есть ли в массиве костяшка с номером-параметром.
 - def delete – удаление кости из общего массива.
 
-**Class Bunch < Storage**
+## Class Bunch < Storage
 
 Методы:
 - def pull – раздача домино.
 - def sample – выбор рандомной костяши из массива + удаление
 
-**Class Table < Storage**
+## Class Table < Storage
 
 Методы:
 - def add_tail(domino) – добавление в конец «цепочки» из костяшек.
 - def add_head(domino) – добавление в начало «цепочки» из костяшек.
 - def legal_head?(domino) – проверка на возможность добавления домино в начало цепи.
 - def legal_tail?(domino) – проверка на возможность добавления домино в конец цепи.
-
-***
 
 ### Class Hand
 
