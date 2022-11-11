@@ -1,8 +1,9 @@
-Class Game
+**Class Game**
 
-Поля: -
- 
+Поля: - 
+
 Методы:
+
 1)	def initialize – создаёт объекты классов Table, Bunch, а так же массив игроков.
 2)	def init_player – инициализация игрока (создание экземпляров класса GamePlayer).
 3)	def zeroscores – каждому игроку назначает нулевой счёт.
@@ -20,92 +21,98 @@ Class Game
 
 
 
-Class GamePlayer
+**Class Player (абстрактный класс)**
 
-Поля: player_name, hand (ход), score (счёт)
+Абстрактный класс для общей модели игрока. Имеет один метод act(), с помощью которого игрок принимает решение.
 
-Методы: 
-1) attr_accessor :player_name
-2) attr_accessor :hand
-3) attr_accessor :score
-
-Class Player (абстрактный класс)
-Абстрактный класс для общей модели игрока. Имеет один метод decision(), с помощью которого игрок принимает решение.
-
-Поля: - 
+Поля: player_id, hand (ход), score (счёт)
 
 Методы:
-1)	def decision() 
 
-Class UserPlayer
+1)	def act(table, hand) 
+2)	attr_accessor :player_id
+3)	attr_accessor :hand
+4)	attr_accessor :score
+
+**Class UserPlayer < Player**
+
 Класс реального игрока.
 
-Поля: name
+Поля: user_id
 
 Методы:
-1)	attr_reader :name
-2)	def initialize(name)
-3)	def user_decision(table, hand)
 
-Class BotPlayer
+1)	attr_reader :user_id
+2)	def initialize(name)
+
+**Class BotPlayer < Player**
+
 Класс бота.
 
-Поля: name
+Поля: bot_id
 
 Методы:
-1)	attr_reader :name
-2)	def initialize(name)
-3)	def bot_decision(table, hand)
 
-Class Domino
+1)	attr_reader :bot_id
+2)	def initialize(name)
+
+**Class Domino**
 
 Поля: head, tail
 
 Методы:
+
 1)	attr_reader :head
 2)	attr_reader :tail
 3)	def initialize(tail, head)
-4)	def flip – метод переворачивания костяшек.
-5)	def double? – метод проверяет кость на дубль.
+4)	def double? – метод проверяет кость на дубль.
 
-Class Storage
+**Class Storage**
 
-Поля: -
+Поля: массив домино (Dominos[])
 
 Методы:
+
 1)	def initialize() – создаёт массив костей.
 2)	def hasdomino?()  - проверяет, не пустой ли массив.
 3)	def count() – количество костей (размер массива).
 4)	def pull() – раздача домино.
 5)	def delete() – удаление кости из общего массива.
-6)	def empty? – проверка массива на пустоту (отсутствие элементов).
-7)	def has?(number) – проверяет, есть ли в массиве костяшка с номером-параметром.
+6)	def has?(number) – проверяет, есть ли в массиве костяшка с номером-параметром.
 
-Class Bunch < Storage
+**Class Bunch < Storage**
 
 Поля: - 
 
 Методы:
+
 1)	def initialize 
-2)	def  shufflе -  перемешивает кости.
-3)	def display – вывод количества костей в куче.
+2)	def sample – выбор рандомных костяшек из массива в рандомном порядке.
 
+**Class Table**
 
-Class Stack < Storage (ОБСУДИТЬ С АНДРЕЕМ)
-Поля: - 
-Методы:
-1)
-	
-Class Table  (ОБСУДИТЬ С АНДРЕЕМ)
-Поля: spinner (направление), vertical, horizontal
+Поля: 
+
 Методы:
 
-Class Hand
+1) def topdomino – выбор верхней костяшки из массива (в массиве последний элемент).
+2) def bottomdomino – выбор последней костяшки из массива (в массиве первый элемент).
+3) def topnumber – выбор наибольшего верхнего значения костяшки (верхняя часть последней костяшки в массиве).
+4) def bottomnumber – выбор наименьшего значения костяшки (нижняя часть первой костяшки в массиве)
+5) def addtail(domino) – добавление в конец «цепочки» из костяшек.
+6) def addhead(domino) – добавление в начало «цепочки» из костяшек.
+7) def legalhead?(domino) – проверка на возможность добавления домино в начало цепи.
+8) def legaltail?(domino) – проверка на возможность добавления домино в конец цепи.
+
+**Class Hand**
+
 Отвечает за логику хода.
 
-Поля: - 
+Поля: player_id 
 
 Методы:
+
 1)	def getdoubles – выбирает дубль из массива с домино.
-2)	def highest_double – выбирает наибольший дубль.
+2)	def lowest_double – выбирает наименьший дубль.
 3)	def get_dominos(number) – выбирает кость из имеющихся в массиве.
+
