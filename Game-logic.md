@@ -22,6 +22,7 @@
 - def act
 - compute_score
 - winner?
+
 **Class UserPlayer < Player**
 
 **Class BotPlayer < Player**
