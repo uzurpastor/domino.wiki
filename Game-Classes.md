@@ -1,4 +1,4 @@
-**Class Game**
+### Class Game
 
 Поля: 
 - scores
@@ -19,7 +19,7 @@
 
 ***
 
-**Class Player**
+### Class Player
 
 Поля: 
 - player_id
@@ -36,7 +36,7 @@
 
 *** 
 
-**Class Storage**
+### Class Storage
 
 Поля:
 - dominoes
@@ -61,14 +61,14 @@
 
 ***
 
-**Class Hand**
+### Class Hand
 
 Поля:  
 - player_id
 - domino
 
 
-**Class Domino**
+### Class Domino
 
 Поля: 
 - head
